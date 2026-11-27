@@ -1,6 +1,6 @@
 name: Deploy site
 
-# Matches are added from the admin page (/cricket/admin/), which commits straight to main.
+# Matches are added from the admin page (/admin/), which commits straight to main.
 # Every push to main (or a manual run) tests the parser, rebuilds season.json and deploys.
 on:
   push:
@@ -17,14 +17,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  # Build and deploy are separate jobs (GitHub's standard Pages layout). Deploying in the same
+  # job as the upload can ask for the artifact before GitHub lists it, which fails with
+  # 'No artifacts named "github-pages" were found' (actions/deploy-pages#451).
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 20
           cache: npm
@@ -51,8 +51,16 @@ jobs:
           find _site/assets/js -name '*.js' -exec sed -i -E "s#(from '\./[^']+\.js)'#\1?v=$V'#g" {} +
           grep -c "?v=$V" _site/index.html _site/stats/index.html _site/admin/index.html _site/assets/js/admin.js
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
