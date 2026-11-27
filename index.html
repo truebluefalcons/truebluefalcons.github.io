@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>True Blue Falcons Cricket Club · 2026 Season Stats &amp; Results</title>
-  <meta name="description" content="True Blue Falcons (TBF) cricket club: 2026 season stats, results and leaderboards. Top run scorers, wicket takers, batting and bowling in the Lakeshore and Mississauga Cricket League.">
+  <title>True Blue Falcons Cricket Club · Mississauga</title>
+  <meta name="description" content="True Blue Falcons (TBF) is a cricket club in Mississauga, Ontario, playing Lakeshore and the Mississauga Cricket League. Results, next match, season leaders, squad and Instagram.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://truebluefalcons.club/">
   <meta name="theme-color" content="#08174a">
@@ -15,7 +15,7 @@
   <!-- Social previews (WhatsApp, Facebook, X, LinkedIn, iMessage) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="True Blue Falcons">
-  <meta property="og:title" content="True Blue Falcons Cricket Club · Season Stats">
+  <meta property="og:title" content="True Blue Falcons Cricket Club">
   <meta property="og:description" content="Results, top run scorers and wicket takers for the True Blue Falcons in Lakeshore and the Mississauga Cricket League.">
   <meta property="og:url" content="https://truebluefalcons.club/">
   <meta property="og:image" content="https://truebluefalcons.club/assets/og-image.jpg">
@@ -65,91 +65,96 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-mode="public">
-  <header class="hero">
-    <div class="wrap hero-inner">
-      <img class="crest" id="crest" src="assets/logo.png" alt="True Blue Falcons crest" width="88" height="95">
-      <div>
-        <p class="eyebrow" id="eyebrow">Season</p>
-        <h1>True Blue <span>Falcons</span></h1>
-        <p class="sub">Cricket club season stats: who's scoring the runs and who's taking the wickets in Lakeshore and the Mississauga Cricket League.</p>
+<body class="home">
+  <nav class="sitenav overlay" aria-label="Site">
+    <div class="wrap sitenav-inner">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="" width="26" height="28"><span>True Blue Falcons</span></a>
+      <div class="sitenav-links">
+        <a href="./" aria-current="page">Home</a>
+        <a href="stats/">Stats</a>
+        <a href="#instagram">Instagram</a>
       </div>
     </div>
-    <div class="wrap fixtures" id="fixtures" aria-label="Recent matches"></div>
-    <div class="wrap kpis" id="kpis" aria-live="polite"></div>
+  </nav>
+
+  <header class="home-hero no-photo" id="home-hero">
+    <img class="hh-photo" id="team-photo" alt="The True Blue Falcons squad" decoding="async">
+    <div class="hh-shade" aria-hidden="true"></div>
+    <div class="wrap hh-inner">
+      <img class="hh-crest" src="assets/logo.png" alt="True Blue Falcons crest" width="96" height="104">
+      <p class="eyebrow" id="hh-eyebrow">Cricket club · Mississauga, Ontario</p>
+      <h1>True Blue <span>Falcons</span></h1>
+      <p class="hh-sub">An amateur cricket club playing Lakeshore and the Mississauga Cricket League. Every run, wicket and result, all season.</p>
+      <div class="hh-cta">
+        <a class="btn gold" href="stats/">Season stats →</a>
+        <a class="btn glass" id="ig-cta" href="https://www.instagram.com/truebluefalcons07/" target="_blank" rel="noopener">Follow on Instagram</a>
+      </div>
+      <dl class="hh-record" id="hh-record" aria-live="polite"></dl>
+    </div>
   </header>
 
-  <div class="toolbar">
-    <div class="wrap">
-      <nav class="sections" aria-label="Sections">
-        <a href="#leaderboard">Leaders</a>
-        <a href="#batting">Batting</a>
-        <a href="#bowling">Bowling</a>
-        <a href="#matches">Matches</a>
-      </nav>
-      <div class="filters">
-        <div class="seg" id="tournament-filter" role="group" aria-label="Tournament"></div>
-      </div>
-    </div>
-  </div>
-
-  <main class="wrap">
-    <section id="leaderboard">
-      <div class="sec-head">
-        <div>
-          <h2>Leaders</h2>
-          <p>The top three in each category for the selected tournament.</p>
-        </div>
-      </div>
-      <div class="leaders" id="leaders"></div>
+  <main class="wrap home-main">
+    <section class="home-sec" id="now">
+      <div class="now-grid" id="now-grid"></div>
     </section>
 
-    <section id="batting">
+    <section class="home-sec" id="leaders-home">
       <div class="sec-head">
         <div>
-          <h2>Batting</h2>
-          <p>Everyone who has played this season. Click a column to sort. <b>*</b> means not out.</p>
+          <h2>Season leaders</h2>
+          <p>Top run scorers and wicket takers across both tournaments.</p>
         </div>
+        <a class="more" href="stats/">Full stats →</a>
       </div>
-      <div class="card table-wrap" id="batting-table"></div>
+      <div class="hl-grid" id="hl-grid"></div>
     </section>
 
-    <section id="bowling">
+    <section class="home-sec" id="results">
       <div class="sec-head">
         <div>
-          <h2>Bowling</h2>
-          <p>Economy is runs per over. Average is runs per wicket.</p>
+          <h2>Latest results</h2>
+          <p>Newest first.</p>
         </div>
+        <a class="more" href="stats/#matches">All matches →</a>
       </div>
-      <div class="card table-wrap" id="bowling-table"></div>
+      <div class="res-grid" id="res-grid"></div>
     </section>
 
-    <section id="matches">
+    <section class="home-sec" id="instagram">
       <div class="sec-head">
         <div>
-          <h2>Matches</h2>
-          <p>The season by month: results and the games still to play. Results follow, newest first.</p>
+          <h2>On Instagram</h2>
+          <p>Team photos, match days and highlights from <a id="ig-handle" href="https://www.instagram.com/truebluefalcons07/" target="_blank" rel="noopener">@truebluefalcons07</a>.</p>
+        </div>
+        <a class="btn ig" id="ig-follow" href="https://www.instagram.com/truebluefalcons07/" target="_blank" rel="noopener">Follow</a>
+      </div>
+      <div class="ig-grid" id="ig-grid"></div>
+    </section>
+
+    <section class="home-sec" id="squad-home">
+      <div class="sec-head">
+        <div>
+          <h2>The squad</h2>
+          <p>Everyone on the True Blue Falcons roster this season.</p>
         </div>
       </div>
-      <div class="calendar" id="calendar" hidden></div>
-      <div class="match-list" id="match-list"></div>
+      <ul class="squad" id="squad-list"></ul>
     </section>
 
     <section id="about" class="about">
       <h2>About True Blue Falcons</h2>
-      <p>True Blue Falcons (TBF) is an amateur cricket club playing in Lakeshore and the Mississauga Cricket League in Ontario, Canada. This page tracks every match the club plays: results, runs, wickets, strike rates and economy rates for each player, updated after each game from the official CricClubs scorecards.</p>
-      <!--SEO:SUMMARY-->
+      <p>True Blue Falcons (TBF) is an amateur cricket club playing in Lakeshore and the Mississauga Cricket League in Ontario, Canada. The <a href="stats/">stats page</a> tracks every match the club plays: results, runs, wickets, strike rates and economy rates for each player, updated after each game from the official CricClubs scorecards.</p>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span id="updated">Loading…</span>
-      <span>Data from <a href="https://cricclubs.com" rel="noopener">CricClubs</a> · <a href="admin/">Admin</a></span>
+      <span id="updated">True Blue Falcons Cricket Club</span>
+      <span><a href="stats/">Stats</a> · <a id="ig-foot" href="https://www.instagram.com/truebluefalcons07/" target="_blank" rel="noopener">Instagram</a> · Data from <a href="https://cricclubs.com" rel="noopener">CricClubs</a> · <a href="admin/">Admin</a></span>
     </div>
   </footer>
 
   <script src="assets/js/stats.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>

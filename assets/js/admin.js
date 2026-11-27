@@ -414,12 +414,95 @@ async function save() {
 }
 
 // ------------------------------------------------------------------ boot
+// ------------------------------------------------------------------ homepage: team photo + Instagram
+// Both save one file straight to the repo with the same GitHub token as matches.
+async function putFile(path, contentB64, message) {
+  if (!session || !session.token) throw new Error('Connect a GitHub token first (see Saving, under Add a match).');
+  const branch = config.github.branch;
+  const existing = await gh('/contents/' + path + '?ref=' + encodeURIComponent(branch), { allow404: true });
+  return gh('/contents/' + path, { method: 'PUT', body: { message, content: contentB64, branch, ...(existing ? { sha: existing.sha } : {}) } });
+}
+const utf8Base64 = (str) => toBase64(new TextEncoder().encode(str));
+
+async function saveTeamPhoto(file) {
+  if (!file) return;
+  msg('photo-msg', '', 'Resizing…');
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.85));
+    $('team-photo-preview').innerHTML = '<img src="' + URL.createObjectURL(blob) + '" alt="" style="width:100%;border-radius:10px;margin-top:10px">';
+    msg('photo-msg', '', 'Saving ' + Math.round(blob.size / 1024) + ' KB…');
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    await putFile('assets/img/team.jpg', toBase64(bytes), 'Homepage: update team photo');
+    msg('photo-msg', 'ok', '<strong>Saved</strong>The homepage shows the new photo in about a minute.');
+  } catch (err) {
+    msg('photo-msg', 'warn', esc(err.message));
+  }
+}
+
+// https://www.instagram.com/p/ID/?igsh=… or /reel/ID → https://www.instagram.com/p/ID/
+function normalizeIgUrl(raw) {
+  try {
+    const u = new URL(String(raw).trim());
+    if (!/(^|\.)instagram\.com$/i.test(u.hostname)) return null;
+    const m = u.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/);
+    return m ? 'https://www.instagram.com/' + (m[1] === 'reel' ? 'reel' : 'p') + '/' + m[2] + '/' : null;
+  } catch (e) { return null; }
+}
+
+let igData = null;
+function renderIgList() {
+  const posts = (igData && igData.posts) || [];
+  $('ig-list').innerHTML = posts.length ? posts.map((u, i) =>
+    '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace('https://www.instagram.com', '')) + '</a>' +
+    (i >= 6 ? ' <span class="muted small">(not shown)</span>' : '') +
+    ' <button class="linkbtn" type="button" data-rm="' + i + '">Remove</button></li>').join('') : '<li class="muted small">No posts yet.</li>';
+}
+async function saveIg(change, label) {
+  msg('ig-msg', '', 'Saving…');
+  try {
+    if (!session || !session.token) throw new Error('Connect a GitHub token first (see Saving, under Add a match).');
+    const current = JSON.parse((await gh('/contents/data/instagram.json?ref=' + encodeURIComponent(config.github.branch), { raw: true, allow404: true })) || '{"handle":"truebluefalcons07","posts":[]}');
+    current.posts = change(current.posts || []);
+    await putFile('data/instagram.json', utf8Base64(JSON.stringify(current, null, 1) + '\n'), 'Homepage: ' + label);
+    igData = current;
+    renderIgList();
+    msg('ig-msg', 'ok', '<strong>Saved</strong>The homepage updates in about a minute.');
+  } catch (err) {
+    msg('ig-msg', 'warn', esc(err.message));
+  }
+}
+async function initHomepage() {
+  if (!$('ig-list')) return;
+  igData = await loadJson('data/instagram.json').catch(() => ({ posts: [] }));
+  renderIgList();
+  $('team-photo').addEventListener('change', (e) => saveTeamPhoto(e.target.files[0]));
+  $('ig-add').addEventListener('click', () => {
+    const url = normalizeIgUrl($('ig-url').value);
+    if (!url) return msg('ig-msg', 'warn', 'Paste an Instagram post link, like https://www.instagram.com/p/Dfqodn4RcYV/');
+    $('ig-url').value = '';
+    saveIg((posts) => [url, ...posts.filter((p) => p !== url)], 'add Instagram post');
+  });
+  $('ig-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rm]');
+    if (!b) return;
+    const url = igData.posts[+b.dataset.rm];
+    saveIg((posts) => posts.filter((p) => p !== url), 'remove Instagram post');
+  });
+}
+
 (async function boot() {
   initBookmarklet();
   initLock();
   try {
     config = await loadJson('data/config.json');
     renderSaveStatus();
+    initHomepage();
   } catch (err) {
     msg('add-msg', 'warn', 'Could not load the site config (' + esc(err.message) + ').');
   }

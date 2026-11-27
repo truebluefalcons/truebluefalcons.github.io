@@ -49,5 +49,6 @@
     "repo": "truebluefalcons/truebluefalcons.github.io",
     "branch": "main",
     "workflow": "site.yml"
-  }
+  },
+  "teamPhoto": "assets/img/team.jpg"
 }

@@ -25,7 +25,7 @@
       </div>
       <button class="btn" type="submit" id="unlock">Unlock</button>
       <div class="msg" id="lock-msg" role="status" aria-live="polite"></div>
-      <p class="muted" style="font-size:13px;margin:14px 0 0"><a href="../">← Public stats</a></p>
+      <p class="muted" style="font-size:13px;margin:14px 0 0"><a href="../">← Back to the site</a></p>
     </form>
   </div>
 
@@ -45,6 +45,7 @@
     <div class="wrap">
       <nav class="sections" aria-label="Sections">
         <a href="#add">Add match</a>
+        <a href="#homepage">Homepage</a>
         <a href="#squad">Squad quota</a>
         <a href="#batting">Batting</a>
         <a href="#bowling">Bowling</a>
@@ -104,6 +105,35 @@
             <button class="btn ghost" type="button" id="paste">Paste from clipboard</button>
           </details>
           <p class="muted small" style="margin-top:14px">Why a PDF? CricClubs blocks websites and bots from downloading scorecards, so the scorecard has to come from your own browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="homepage">
+      <div class="sec-head">
+        <div>
+          <h2>Homepage</h2>
+          <p>The team photo at the top of the homepage, and the Instagram posts shown on it. Saving redeploys the site in about a minute.</p>
+        </div>
+      </div>
+      <div class="add-grid">
+        <div class="card add-card">
+          <h3>Team photo</h3>
+          <p class="muted small">A wide photo works best (landscape). It is resized to 2000px and saved as <code>assets/img/team.jpg</code>.</p>
+          <input type="file" id="team-photo" accept="image/*">
+          <div id="team-photo-preview"></div>
+          <div class="msg" id="photo-msg" role="status" aria-live="polite"></div>
+        </div>
+        <div class="card add-card side">
+          <h3>Instagram posts</h3>
+          <p class="muted small">Paste a post link from <a href="https://www.instagram.com/truebluefalcons07/" target="_blank" rel="noopener">@truebluefalcons07</a> (Share → Copy link). The newest six are shown.</p>
+          <div class="inline">
+            <label for="ig-url" class="sr-only">Instagram post link</label>
+            <input id="ig-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://www.instagram.com/p/…">
+            <button class="btn" type="button" id="ig-add">Add</button>
+          </div>
+          <ul class="ig-admin" id="ig-list"></ul>
+          <div class="msg" id="ig-msg" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>

@@ -2,10 +2,16 @@
 
 A static stats site for the True Blue Falcons cricket club, served at **omkarbhilare.com/cricket**. For each player it shows matches played against their quota (full = 16, half = 8, out of 24), balls faced, batting opportunities, balls bowled and bowling opportunities, so the workload can be shared fairly. It covers both tournaments, Lakeshore and the Mississauga Cricket League.
 
-## Two pages
+## Pages
 
-* **`/cricket/`** is for the whole squad: top run-scorers, wicket-takers, highest score and best bowling, then full batting and bowling tables and the match list.
-* **`/cricket/admin/`** is password protected. It has everything above plus quotas, batting/bowling opportunities and workload, and it is where matches are added.
+* **`/`** is the team homepage: the team photo, season record, last result and next match, season leaders, latest results, Instagram posts and the squad.
+* **`/stats/`** is for the whole squad: top run-scorers, wicket-takers, highest score and best bowling, then full batting and bowling tables, the season calendar and the match list.
+* **`/admin/`** is password protected. It has everything above plus quotas, batting/bowling opportunities and workload, and it is where matches are added and the homepage is managed.
+
+### Homepage photo and Instagram
+
+* **Team photo:** admin page → *Homepage* → *Team photo*. It is resized and saved as `assets/img/team.jpg` (path set by `teamPhoto` in `data/config.json`). Until that file exists the homepage shows the crest instead.
+* **Instagram posts:** admin page → *Homepage* → paste a post link. Links are kept in `data/instagram.json` and drawn with Instagram's own embed script; the newest six are shown. Instagram has no public feed, so posts are added by link rather than pulled in automatically (that would need a Meta developer app on a Business or Creator account).
 
 The password check runs in the browser. The stats data itself (`data/*.json`) is public, so the password keeps people out of the admin tools, not out of the numbers.
 

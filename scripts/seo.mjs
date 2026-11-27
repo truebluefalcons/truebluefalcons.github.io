@@ -60,21 +60,24 @@ function run() {
   const { players } = readJson('data/players.json');
   const season = readJson('data/season.json');
 
-  const indexPath = join(OUT, 'index.html');
-  const html = readFileSync(indexPath, 'utf8');
-  if (!html.includes('<!--SEO:SUMMARY-->')) throw new Error('index.html has no <!--SEO:SUMMARY--> slot');
-  writeFileSync(indexPath, html.replace('<!--SEO:SUMMARY-->', summaryHtml(config, players, season)));
+  // The stats page carries the <!--SEO:SUMMARY--> slot; the homepage is listed in the sitemap too.
+  const summary = summaryHtml(config, players, season);
+  const pages = ['index.html', 'stats/index.html'].filter((f) => existsSync(join(OUT, f)));
+  const statsPath = join(OUT, 'stats/index.html');
+  const html = readFileSync(statsPath, 'utf8');
+  if (!html.includes('<!--SEO:SUMMARY-->')) throw new Error('stats/index.html has no <!--SEO:SUMMARY--> slot');
+  writeFileSync(statsPath, html.replace('<!--SEO:SUMMARY-->', summary));
 
   const lastmod = String(season.generatedAt || new Date().toISOString()).slice(0, 10);
   writeFileSync(join(OUT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    `  <url>\n    <loc>${SITE}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n</urlset>\n`);
+    pages.map((f) => `  <url>\n    <loc>${SITE}${f.replace(/index\.html$/, '')}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`).join('') + `</urlset>\n`);
 
   // /admin/ is kept out of results with <meta name="robots" content="noindex"> on the page itself.
   // It is not disallowed here: a blocked page can't be crawled, so Google would never see the noindex.
   writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 
-  console.log(`seo: summary for ${(season.matches || []).length} matches, sitemap lastmod ${lastmod}, site ${SITE}`);
+  console.log(`seo: ${pages.length} pages, summary for ${(season.matches || []).length} matches, sitemap lastmod ${lastmod}, site ${SITE}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run();

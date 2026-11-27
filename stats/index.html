@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Season Stats &amp; Results · True Blue Falcons Cricket Club</title>
+  <meta name="description" content="True Blue Falcons (TBF) cricket club: 2026 season stats, results and leaderboards. Top run scorers, wicket takers, batting and bowling in the Lakeshore and Mississauga Cricket League.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://truebluefalcons.club/stats/">
+  <meta name="theme-color" content="#08174a">
+  <link rel="icon" href="../assets/favicon-64.png" type="image/png">
+  <link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <!-- Social previews (WhatsApp, Facebook, X, LinkedIn, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="True Blue Falcons">
+  <meta property="og:title" content="True Blue Falcons Cricket Club · Season Stats">
+  <meta property="og:description" content="Results, top run scorers and wicket takers for the True Blue Falcons in Lakeshore and the Mississauga Cricket League.">
+  <meta property="og:url" content="https://truebluefalcons.club/stats/">
+  <meta property="og:image" content="https://truebluefalcons.club/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="True Blue Falcons crest and club name">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="True Blue Falcons Cricket Club · Season Stats">
+  <meta name="twitter:description" content="Results, top run scorers and wicket takers for the True Blue Falcons.">
+  <meta name="twitter:image" content="https://truebluefalcons.club/assets/og-image.jpg">
+
+  <!-- Structured data for Google. scripts/seo.mjs adds the season's matches at deploy time. -->
+  <script type="application/ld+json" id="ld-site">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SportsTeam",
+        "@id": "https://truebluefalcons.club/#team",
+        "name": "True Blue Falcons",
+        "alternateName": ["TBF", "True Blue Falcons Cricket Club", "Blue Falcons"],
+        "sport": "Cricket",
+        "url": "https://truebluefalcons.club/",
+        "logo": "https://truebluefalcons.club/assets/icon-192.png",
+        "image": "https://truebluefalcons.club/assets/og-image.jpg",
+        "location": { "@type": "Place", "name": "Mississauga, Ontario, Canada" },
+        "memberOf": [
+          { "@type": "SportsOrganization", "name": "Lakeshore" },
+          { "@type": "SportsOrganization", "name": "Mississauga Cricket League" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://truebluefalcons.club/#website",
+        "name": "True Blue Falcons",
+        "url": "https://truebluefalcons.club/",
+        "inLanguage": "en-CA",
+        "publisher": { "@id": "https://truebluefalcons.club/#team" }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-mode="public" data-base="../">
+  <nav class="sitenav" aria-label="Site">
+    <div class="wrap sitenav-inner">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="26" height="28"><span>True Blue Falcons</span></a>
+      <div class="sitenav-links">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Stats</a>
+        <a href="../#instagram">Instagram</a>
+      </div>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <img class="crest" id="crest" src="../assets/logo.png" alt="True Blue Falcons crest" width="88" height="95">
+      <div>
+        <p class="eyebrow" id="eyebrow">Season</p>
+        <h1>Season <span>Stats</span></h1>
+        <p class="sub">Cricket club season stats: who's scoring the runs and who's taking the wickets in Lakeshore and the Mississauga Cricket League.</p>
+      </div>
+    </div>
+    <div class="wrap fixtures" id="fixtures" aria-label="Recent matches"></div>
+    <div class="wrap kpis" id="kpis" aria-live="polite"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <nav class="sections" aria-label="Sections">
+        <a href="#leaderboard">Leaders</a>
+        <a href="#batting">Batting</a>
+        <a href="#bowling">Bowling</a>
+        <a href="#matches">Matches</a>
+      </nav>
+      <div class="filters">
+        <div class="seg" id="tournament-filter" role="group" aria-label="Tournament"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="leaderboard">
+      <div class="sec-head">
+        <div>
+          <h2>Leaders</h2>
+          <p>The top three in each category for the selected tournament.</p>
+        </div>
+      </div>
+      <div class="leaders" id="leaders"></div>
+    </section>
+
+    <section id="batting">
+      <div class="sec-head">
+        <div>
+          <h2>Batting</h2>
+          <p>Everyone who has played this season. Click a column to sort. <b>*</b> means not out.</p>
+        </div>
+      </div>
+      <div class="card table-wrap" id="batting-table"></div>
+    </section>
+
+    <section id="bowling">
+      <div class="sec-head">
+        <div>
+          <h2>Bowling</h2>
+          <p>Economy is runs per over. Average is runs per wicket.</p>
+        </div>
+      </div>
+      <div class="card table-wrap" id="bowling-table"></div>
+    </section>
+
+    <section id="matches">
+      <div class="sec-head">
+        <div>
+          <h2>Matches</h2>
+          <p>The season by month: results and the games still to play. Results follow, newest first.</p>
+        </div>
+      </div>
+      <div class="calendar" id="calendar" hidden></div>
+      <div class="match-list" id="match-list"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About True Blue Falcons</h2>
+      <p>True Blue Falcons (TBF) is an amateur cricket club playing in Lakeshore and the Mississauga Cricket League in Ontario, Canada. This page tracks every match the club plays: results, runs, wickets, strike rates and economy rates for each player, updated after each game from the official CricClubs scorecards.</p>
+      <!--SEO:SUMMARY-->
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="updated">Loading…</span>
+      <span>Data from <a href="https://cricclubs.com" rel="noopener">CricClubs</a> · <a href="../admin/">Admin</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/stats.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
