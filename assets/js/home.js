@@ -105,17 +105,53 @@
       card('Most wickets', wkts, (L) => L.bowl.wickets, (L) => (L.bowl.best ? 'Best ' + L.bowl.best.w + '/' + L.bowl.best.r : '') + (L.bowl.econ != null ? ' · Econ ' + L.bowl.econ.toFixed(1) : ''));
   }
 
-  // ------------------------------------------------------------- latest results
-  function renderResults(matches) {
-    const list = matches.slice().reverse().slice(0, 4);
-    $('res-grid').innerHTML = list.length ? list.map((m) => {
+  // ------------------------------------------------------------- matches tabs
+  // Upcoming | Results, 4 each. The Last result and Next match cards above already show the
+  // newest result and the next game, so the lists start one game further along.
+  const TAB_ROWS = 4;
+  function renderMatchTabs(matches) {
+    const coming = upcoming().slice(1, 1 + TAB_ROWS);
+    const past = matches.slice().reverse().slice(1, 1 + TAB_ROWS);
+    const panel = $('mt-panel');
+    const up = $('tab-up'), res = $('tab-res');
+
+    const upRows = coming.map((f) =>
+      '<li class="mt-row">' +
+        '<span class="mt-date"><b class="num">' + f.at.getDate() + '</b><span>' + esc(f.at.toLocaleDateString(undefined, { month: 'short' })) +
+          '<small>' + esc(f.at.toLocaleDateString(undefined, { weekday: 'short' })) + '</small></span></span>' +
+        '<span class="mt-main"><span class="mt-opp"><small>vs</small> ' + esc(f.opponent || 'TBC') + '</span>' +
+          '<span class="mt-sub">' + esc([f.time ? (f.timeLabel ? f.timeLabel + ' ' : '') + f.at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '', f.ground].filter(Boolean).join(' · ')) + '</span></span>' +
+        '<span class="tbadge ' + esc(f.tournament) + '">' + esc(tName(f.tournament)) + '</span>' +
+      '</li>').join('');
+
+    const resRows = past.map((m) => {
       const o = outcome(m), t = topOf(m);
-      return '<a class="card res-card" href="stats/#m-' + esc(String(m.id).replace(/[^\w-]/g, '')) + '">' +
-        '<div class="now-top"><span>' + esc(fmtDate(m.date, { day: 'numeric', month: 'short' })) + '</span><span class="tbadge ' + esc(m.tournament) + '">' + esc(tName(m.tournament)) + '</span></div>' +
-        '<div class="res-vs"><span class="fx-out xs ' + o.cls + '">' + o.k + '</span>' + esc(m.opponent || 'Opponent') + '</div>' +
-        '<p class="res-line ' + o.cls + '">' + esc(m.result || '') + '</p>' +
-        '<p class="res-top">' + t.bat + '</p><p class="res-top">' + t.bowl + '</p></a>';
-    }).join('') : '<div class="card empty">No matches yet this season.</div>';
+      return '<li><a class="mt-row" href="stats/#m-' + esc(String(m.id).replace(/[^\w-]/g, '')) + '">' +
+        '<span class="fx-out sm ' + o.cls + '">' + o.k + '</span>' +
+        '<span class="mt-main"><span class="mt-opp"><small>vs</small> ' + esc(m.opponent || 'Opponent') + '</span>' +
+          '<span class="mt-sub ' + o.cls + '">' + esc(fmtDate(m.date, { day: 'numeric', month: 'short' })) + ' · ' + esc(m.result || '') + '</span>' +
+          '<span class="mt-top"><span>' + t.bat + '</span><span class="dot-sep">·</span><span>' + t.bowl + '</span></span></span>' +
+        '<span class="tbadge ' + esc(m.tournament) + '">' + esc(tName(m.tournament)) + '</span>' +
+      '</a></li>';
+    }).join('');
+
+    const show = (which) => {
+      const isUp = which === 'up';
+      up.setAttribute('aria-selected', String(isUp)); up.setAttribute('aria-pressed', String(isUp));
+      res.setAttribute('aria-selected', String(!isUp)); res.setAttribute('aria-pressed', String(!isUp));
+      panel.setAttribute('aria-labelledby', isUp ? 'tab-up' : 'tab-res');
+      const rows = isUp ? upRows : resRows;
+      panel.innerHTML = rows ? '<ul class="mt-list">' + rows + '</ul>'
+        : '<p class="mt-empty muted">' + (isUp ? 'No more games scheduled yet.' : 'No earlier results yet.') + '</p>';
+    };
+    up.onclick = () => show('up');
+    res.onclick = () => show('res');
+    // arrow keys move between the two tabs
+    [up, res].forEach((b) => b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const other = b === up ? res : up; other.focus(); other.click();
+    }));
+    show(coming.length || !past.length ? 'up' : 'res');
   }
 
   // ------------------------------------------------------------- instagram
@@ -166,7 +202,7 @@
     renderRecord(matches);
     renderNow(matches);
     renderLeaders();
-    renderResults(matches);
+    renderMatchTabs(matches);
     renderInstagram();
     renderSquad();
     if (season.generatedAt) $('updated').textContent = 'Updated ' + new Date(season.generatedAt).toLocaleDateString(undefined, { dateStyle: 'medium' });

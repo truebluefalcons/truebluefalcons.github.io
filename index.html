@@ -109,15 +109,19 @@
       <div class="hl-grid" id="hl-grid"></div>
     </section>
 
-    <section class="home-sec" id="results">
+    <section class="home-sec" id="matches-home">
       <div class="sec-head">
         <div>
-          <h2>Latest results</h2>
-          <p>Newest first.</p>
+          <h2>Matches</h2>
+          <p>After the games above: what's coming up, and the results before that.</p>
         </div>
-        <a class="more" href="stats/#matches">All matches →</a>
+        <div class="seg mtabs" role="tablist" aria-label="Matches">
+          <button type="button" role="tab" id="tab-up" aria-controls="mt-panel" aria-selected="true" aria-pressed="true">Upcoming</button>
+          <button type="button" role="tab" id="tab-res" aria-controls="mt-panel" aria-selected="false" aria-pressed="false">Results</button>
+        </div>
       </div>
-      <div class="res-grid" id="res-grid"></div>
+      <div class="card mt-panel" id="mt-panel" role="tabpanel" aria-labelledby="tab-up"></div>
+      <a class="more mt-more" href="stats/#calendar">Full season calendar →</a>
     </section>
 
     <section class="home-sec" id="instagram">
