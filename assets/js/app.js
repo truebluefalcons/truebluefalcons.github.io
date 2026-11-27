@@ -365,7 +365,7 @@
   }
 
   const matchAnchor = (m) => 'm-' + String(m.id).replace(/[^\w-]/g, '');
-  const scorecardLink = (m) => '<a href="' + esc(m.scorecardUrl) + '" target="_blank" rel="noopener">Scorecard ↗</a>';
+  const scorecardLink = (m) => (m.scorecardUrl ? '<a href="' + esc(m.scorecardUrl) + '" target="_blank" rel="noopener">Scorecard ↗</a>' : '');
   const watchLink = (x, label) => x.video ? '<a class="video" href="' + esc(x.video) + '" target="_blank" rel="noopener">' + label + '</a>' : '';
 
   // Scheduled games that have not started yet (plus a 4 hour grace), soonest first, for the selected tournament.
